@@ -1,0 +1,783 @@
+/* ========================================
+   MUTIYAAR KIDS — GLOBAL DESIGN SYSTEM
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+
+@import "tailwindcss";
+
+/* ========================================
+   1. BRAND VARIABLES
+======================================== */
+
+:root {
+  --cream: #fff9ef;
+  --ink: #25231f;
+  --coral: #ff775f;
+  --yellow: #ffda65;
+  --lavender: #ded2f7;
+  --green: #dce8c8;
+  --white: #ffffff;
+  --muted: #77736d;
+  --border: rgba(37, 35, 31, 0.12);
+
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  --transition: 0.25s ease;
+}
+
+/* ========================================
+   2. GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   3. SELECTION AND ACCESSIBILITY
+======================================== */
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   4. CUSTOM SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9c2b8;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coral);
+}
+
+/* ========================================
+   5. REUSABLE LAYOUT
+======================================== */
+
+.container-custom {
+  width: min(1440px, 92%);
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 90px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.section-description {
+  max-width: 600px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ========================================
+   6. BUTTON COMPONENTS
+======================================== */
+
+.btn-dark,
+.btn-outline,
+.btn-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--white);
+  border: 1px solid var(--ink);
+}
+
+.btn-dark:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+.btn-coral {
+  background: var(--coral);
+  color: var(--ink);
+  border: 1px solid var(--coral);
+}
+
+.btn-coral:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   7. FORM COMPONENTS
+======================================== */
+
+.form-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--ink);
+  transition: var(--transition);
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+}
+
+.form-input:focus {
+  border-color: var(--coral);
+  outline: 2px solid var(--coral);
+  outline-offset: 1px;
+}
+
+/* ========================================
+   8. PRODUCT CARDS
+======================================== */
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  transition: transform 0.5s ease;
+}
+
+.product-image-wrapper {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.04);
+}
+
+/* ========================================
+   9. ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease both;
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+/* ========================================
+   10. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+  .section-padding {
+    padding-block: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-custom {
+    width: 94%;
+  }
+
+  .section-padding {
+    padding-block: 50px;
+  }
+
+  .btn-dark,
+  .btn-outline,
+  .btn-coral {
+    padding: 14px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-padding {
+    padding-block: 40px;
+  }
+}
+
+/* ========================================
+   11. REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   SHOPPING BAG DRAWER
+======================================== */
+
+@keyframes cartSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+dialog[open][aria-labelledby="cart-drawer-title"] {
+  animation: cartSlideIn 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open][aria-labelledby="cart-drawer-title"] {
+    animation: none;
+  }
+}
+
+/* =========================================
+   PHASE 8 — PREMIUM VISUAL ENHANCEMENTS
+========================================= */
+
+
+/* CUSTOM TEXT SELECTION */
+
+::selection {
+  background: #ffda65;
+  color: #25231f;
+}
+
+
+/* SEARCH DRAWER ANIMATION */
+
+@keyframes searchSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+dialog[open][aria-labelledby="search-title"] {
+  animation: searchSlideIn 0.3s ease both;
+}
+
+
+/* PREVENT BACKGROUND SCROLLING */
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+
+/* PREMIUM BUTTON INTERACTIONS */
+
+.btn-dark,
+.btn-outline,
+.btn-coral {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+
+  .btn-dark:hover,
+  .btn-outline:hover,
+  .btn-coral:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+      0 8px 20px rgba(37, 35, 31, 0.12);
+  }
+
+}
+
+.btn-dark:active,
+.btn-outline:active,
+.btn-coral:active {
+  transform: scale(0.98);
+}
+
+
+/* NAVIGATION UNDERLINE ANIMATION */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 100%;
+  height: 2px;
+
+  background: #c94734;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+
+/* FORM INPUT TRANSITIONS */
+
+.form-input {
+  transition:
+    border-color 0.2s ease,
+    outline-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+:where(
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary
+):focus-visible {
+  outline: 3px solid #c94734;
+  outline-offset: 4px;
+}
+
+
+/* SKIP NAVIGATION LINK */
+
+.skip-link {
+  position: fixed;
+
+  top: 10px;
+  left: 10px;
+
+  z-index: 200;
+
+  padding: 12px 20px;
+
+  border-radius: 12px;
+
+  background: #25231f;
+  color: #fff9ef;
+
+  font-weight: 600;
+
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#main-content {
+  scroll-margin-top: 130px;
+}
+
+
+/* DISABLED BUTTONS */
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+
+/* IMPROVED MOBILE INTERACTIONS */
+
+@media (max-width: 640px) {
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-dark:hover,
+  .btn-outline:hover,
+  .btn-coral:hover {
+    transform: none;
+  }
+
+}
+
+/* ========================================
+   PHASE 9 — PERFORMANCE AND LOADING
+======================================== */
+
+@keyframes loadingBounce {
+
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+
+  40% {
+    transform: translateY(-12px);
+    opacity: 1;
+  }
+
+}
+
+.loading-dot {
+  animation: loadingBounce 1.2s ease-in-out infinite;
+}
+
+
+/* Prevent layout collapse during route loading */
+
+#main-content {
+  min-height: 60vh;
+}
+
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .loading-dot {
+    animation: none;
+    opacity: 1;
+  }
+
+}
+
+/* =========================================
+   PHASE 9 — ACCESSIBILITY IMPROVEMENTS
+========================================= */
+
+
+/* Visible keyboard focus */
+
+:where(
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [tabindex]
+):focus-visible {
+  outline: 3px solid #a52e20;
+  outline-offset: 4px;
+}
+
+
+/* Improve anchor navigation */
+
+html {
+  scroll-padding-top: 140px;
+}
+
+
+/* Main content focus */
+
+#main-content:focus {
+  outline: none;
+}
+
+
+/* Accessible form errors */
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+
+/* Disabled controls */
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+
+/* Accessible touch targets */
+
+@media (pointer: coarse) {
+
+  header button,
+  header a[aria-label] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+}
+
+
+/* Improve text wrapping */
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+
+/* High contrast preferences */
+
+@media (prefers-contrast: more) {
+
+  :where(
+    a,
+    button,
+    input,
+    textarea,
+    select
+  ):focus-visible {
+    outline: 4px solid currentColor;
+  }
+
+  .btn-outline {
+    border-width: 2px;
+  }
+
+}
+
+
+/* Reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .loading-dot {
+    animation: none !important;
+  }
+
+  .animate-marquee {
+    animation: none !important;
+  }
+
+}
+
+
+/* Windows high contrast mode */
+
+@media (forced-colors: active) {
+
+  button,
+  input,
+  select,
+  textarea {
+    border: 1px solid ButtonText;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+
+}
