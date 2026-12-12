@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "images:optimize": "node scripts/optimize-images.mjs",
-    "images:manifest": "node scripts/generate-images.mjs"
+    "images:manifest": "node scripts/generate-images.mjs",
+    "analyze": "vite build --mode analyze"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

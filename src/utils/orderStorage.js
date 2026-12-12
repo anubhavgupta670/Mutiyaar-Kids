@@ -6,16 +6,22 @@ function migrateOrderImages(order) {
   return {
     ...order,
 
-    items: order.items.map(item => {
-      const images = getProductImages(item.slug)
+    items: order.items
+      .filter(item =>
+        item &&
+        typeof item === 'object'
+      )
+      .map(item => {
+        const images = getProductImages(item.slug)
 
-      return {
-        ...item,
-        image: images[0] || item.image || null,
-      }
-    }),
+        return {
+          ...item,
+          image: images[0] || item.image || null,
+        }
+      }),
   }
 }
+
 
 export function getOrders() {
   try {

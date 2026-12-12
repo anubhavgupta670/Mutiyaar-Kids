@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Link, useParams } from "react-router-dom";
 
@@ -83,16 +83,6 @@ function ProductContent({ product }) {
   const wishlisted = isWishlisted(product.id);
 
   const recentIds = useRecentlyViewed(product.id);
-
-  useEffect(() => {
-    const previousTitle = document.title;
-
-    document.title = `${product.name} — Mutiyaar Kids`;
-
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [product.name]);
 
   const relatedProducts = products
     .filter(
